@@ -1,0 +1,111 @@
+/* Shared look for the family-facing screens (landing, parent form, student app).
+   Falls back to the design-plan palette if the shared tokens (src/ui/tokens.css) don't define a value. */
+
+.fam {
+  --f-ink: var(--color-ink, #1a2030);
+  --f-paper: var(--color-paper, #eef1ef);
+  --f-surface: #ffffff;
+  --f-night: var(--color-night, #262c52);
+  --f-night-2: #1c2142;
+  --f-marigold: var(--color-marigold, #e0a21a);
+  --f-red: var(--color-signal, #a32a22);
+  --f-green: #2f7a4f;
+  --f-muted: #5b6273;
+  --f-line: #d5dad7;
+  --f-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --f-text: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--f-text);
+  color: var(--f-ink);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+.fam .display {
+  font-family: var(--f-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
+}
+.fam :focus-visible {
+  outline: 3px solid var(--f-marigold);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ---------- phone frame (desktop); full-screen on small screens ---------- */
+.phone {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  background: var(--f-night);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+@media (min-width: 900px) {
+  .phone {
+    width: 390px;
+    height: min(820px, calc(100dvh - 40px));
+    min-height: 0;
+    border-radius: 54px;
+    border: 12px solid #0f1322;
+    box-shadow:
+      0 0 0 1px #3a4060,
+      0 40px 80px -30px rgba(15, 19, 34, 0.55),
+      0 18px 30px -18px rgba(15, 19, 34, 0.45);
+  }
+  .phone::before {
+    /* the camera punch-hole */
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    margin-left: -6px;
+    border-radius: 50%;
+    background: #05070d;
+    z-index: 5;
+  }
+}
+.phone-scroll {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.phone-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* the quiet-hours band on the landing page */
+.daystrip {
+  background: linear-gradient(
+    90deg,
+    #3d4475 0%,
+    #3d4475 33.333%,
+    #f6e7c3 33.333%,
+    #fbf3df 50%,
+    #f6e7c3 83.333%,
+    #3d4475 83.333%,
+    #3d4475 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fam *,
+  .fam *::before,
+  .fam *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* flowing arrows in the how-it-works diagrams */
+.fam .flow {
+  stroke-dasharray: 5 6;
+  animation: fam-flow 1.4s linear infinite;
+}
+@keyframes fam-flow {
+  to {
+    stroke-dashoffset: -22;
+  }
+}

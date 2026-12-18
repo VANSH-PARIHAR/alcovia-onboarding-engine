@@ -1,0 +1,135 @@
+/* Alcovia design tokens.
+   Rule of the system: colour means status or time. Chrome is ink on paper,
+   so a coloured thing on screen is always something that happened or something that needs you.
+   Fonts are loaded by src/ui/fonts.ts (imported once from src/ui/index.ts). */
+
+@theme {
+  /* chrome */
+  --color-ink: #1a2030;
+  --color-ink-2: #454d61;
+  --color-ink-3: #6a7287;
+  --color-paper: #eef1ef;
+  --color-paper-2: #e4e8e5;
+  --color-surface: #ffffff;
+  --color-line: #d2d8d4;
+  --color-line-2: #e5e9e6;
+
+  /* time */
+  --color-night: #262c52;
+  --color-night-2: #343b6c;
+  --color-night-3: #14183a;
+  --color-night-text: #c3c8e4;
+  --color-marigold: #e0a21a;
+  --color-marigold-soft: #f3c969;
+
+  /* status */
+  --color-held: #744700;
+  --color-held-bg: #fbebc4;
+  --color-signal: #a32a22;
+  --color-signal-bg: #fadedb;
+  --color-signal-wash: #fdf3f2;
+  --color-ok: #17603d;
+  --color-ok-bg: #ddf0e4;
+  --color-info: #1d4f91;
+  --color-info-bg: #dce8f8;
+  --color-uncertain: #5f3a9e;
+  --color-uncertain-bg: #ebe2f8;
+  --color-quiet: #4a5468;
+  --color-quiet-bg: #e6e9ee;
+
+  /* channel previews */
+  --color-wa: #d9fdd3;
+  --color-wa-wall: #efe7dd;
+  --color-wa-ink: #0b3d2e;
+  --color-sms: #e9e9eb;
+
+  --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-ui: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --radius-ctl: 6px;
+  --radius-card: 10px;
+  --radius-phone: 34px;
+
+  --ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible { outline: 2px solid var(--color-info); outline-offset: 2px; }
+  ::selection { background: var(--color-marigold-soft); color: var(--color-ink); }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+@layer components {
+  .font-display { font-family: var(--font-display); letter-spacing: -0.015em; }
+  .tnum { font-variant-numeric: tabular-nums; }
+
+  /* buttons */
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 500; line-height: 1.2;
+    padding: 7px 12px; border-radius: var(--radius-ctl);
+    border: 1px solid #aeb6b1; background: var(--color-surface); color: var(--color-ink);
+    transition: border-color .15s, background .15s, transform .1s;
+    white-space: nowrap;
+  }
+  .btn:hover { border-color: var(--color-ink); }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { opacity: .45; }
+  .btn-primary { background: var(--color-ink); border-color: var(--color-ink); color: #fff; }
+  .btn-primary:hover { background: #2b3348; }
+  .btn-danger { color: var(--color-signal); border-color: #d9a7a2; }
+  .btn-danger:hover { border-color: var(--color-signal); background: var(--color-signal-wash); }
+  .btn-sm { padding: 4px 9px; font-size: 12.5px; }
+  .btn-night {
+    background: var(--color-night-2); border-color: #4a528a; color: #fff;
+  }
+  .btn-night:hover { border-color: var(--color-marigold-soft); background: #3d4580; }
+  .btn-gold { background: var(--color-marigold); border-color: var(--color-marigold); color: var(--color-ink); font-weight: 600; }
+  .btn-gold:hover { background: var(--color-marigold-soft); border-color: var(--color-marigold-soft); }
+
+  /* fields */
+  .input {
+    padding: 6px 9px; border: 1px solid #98a19c; border-radius: 5px;
+    background: #fff; color: var(--color-ink); font: inherit; max-width: 100%;
+  }
+  .input:focus { outline: 2px solid var(--color-info); outline-offset: 0; border-color: var(--color-info); }
+  .label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .hint { font-size: 12.5px; color: var(--color-ink-3); }
+
+  /* surfaces: hairlines, no shadows on admin */
+  .panel { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-card); }
+  .needs-person { box-shadow: inset 3px 0 0 var(--color-signal); }
+
+  /* segmented control */
+  .segs { display: inline-flex; border: 1px solid #aeb6b1; border-radius: 7px; overflow: hidden; background: var(--color-surface); }
+  .seg { border: 0; border-right: 1px solid var(--color-line); background: transparent; padding: 5px 11px; font-size: 13px; }
+  .seg:last-child { border-right: 0; }
+  .seg[aria-pressed="true"] { background: var(--color-ink); color: #fff; }
+
+  code, .code { font-family: var(--font-mono); font-size: 12.5px; }
+  code { background: var(--color-quiet-bg); padding: 1px 5px; border-radius: 3px; }
+}
+
+@keyframes beat {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(95, 211, 154, .6); }
+  50% { box-shadow: 0 0 0 5px rgba(95, 211, 154, 0); }
+}
+.beat { animation: beat 2.5s ease-in-out infinite; }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.spin { animation: spin-slow 1.2s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}

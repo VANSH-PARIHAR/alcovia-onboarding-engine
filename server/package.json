@@ -1,0 +1,26 @@
+{
+  "name": "alcovia-server",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "bun --watch src/index.ts",
+    "start": "bun src/index.ts",
+    "db:migrate": "bun src/db/migrate.ts",
+    "db:reset": "bun src/db/migrate.ts --reset && bun src/seed.ts",
+    "test": "DATABASE_URL=postgres://localhost:5432/alcovia_test bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/luxon": "^3.7.6"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  },
+  "dependencies": {
+    "hono": "^5.0.3",
+    "luxon": "^3.7.2",
+    "postgres": "^4.3.0",
+    "zod": "^4.6.7"
+  }
+}

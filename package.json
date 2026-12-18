@@ -1,0 +1,10 @@
+{
+  "name": "alcovia-engine",
+  "private": true,
+  "scripts": {
+    "setup": "cd server && bun install && bun run db:reset && cd ../web && bun install",
+    "dev": "(cd server && bun run dev) & (cd web && bun run dev) & wait",
+    "test": "cd server && bun run test",
+    "build": "cd web && bun run build"
+  }
+}
