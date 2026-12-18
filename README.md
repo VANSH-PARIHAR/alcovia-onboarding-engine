@@ -20,5 +20,5 @@ Open http://localhost:5173. The landing page has the 3-minute demo checklist. Te
 - Escalation: 3 reminders → a CRO call task → 1 parent nudge a day ×3 → stop. All of it is configurable in Settings.
 - "Installed" can't be observed for a sideloaded APK, so the app's first authenticated call (first login) is the signal.
 - WhatsApp, SMS and email providers are mocked. The Outbox shows exactly what would have been sent.
-- Admin auth is mocked (single admin in v1).
+- Admin auth is mocked for the local demo. With `NODE_ENV=production` the server refuses to start without `RAZORPAY_WEBHOOK_SECRET` and `ADMIN_TOKEN`, the admin API needs that bearer token, and the demo controls (time travel, simulated payments, reset) are switched off.
 - The business clock can be fast-forwarded from the admin demo bar. All business time goes through `app_now()`.

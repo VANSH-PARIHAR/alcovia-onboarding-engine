@@ -306,7 +306,7 @@ adminRoutes.put("/question-tree", async (c) => {
 adminRoutes.get("/staff", async (c) => c.json(camelAll(await sql`SELECT id, name, role, email, phone FROM staff ORDER BY role, name`)));
 
 // ---------- demo helpers ----------
-const WEBHOOK_SECRET = process.env.RAZORPAY_WEBHOOK_SECRET ?? "dev_webhook_secret";
+import { WEBHOOK_SECRET } from "../config";
 
 // Builds a real Razorpay-shaped payment.captured body, signs it exactly like Razorpay does
 // (hex HMAC-SHA256 of the raw body), and POSTs it to OUR OWN webhook, optionally 3× to show idempotency.

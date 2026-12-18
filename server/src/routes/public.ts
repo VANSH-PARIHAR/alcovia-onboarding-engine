@@ -11,7 +11,7 @@ import {
 
 export const publicRoutes = new Hono();
 
-const WEBHOOK_SECRET = process.env.RAZORPAY_WEBHOOK_SECRET ?? "dev_webhook_secret";
+import { WEBHOOK_SECRET } from "../config";
 
 // ---------- Stage 1: Razorpay payment.captured webhook ----------
 function signatureOk(rawBody: string, signature: string | undefined): boolean {
